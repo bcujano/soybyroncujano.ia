@@ -1,5 +1,5 @@
-@font-face{font-family:Fraunces;src:url(/fonts/Fraunces_600SemiBold.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Fraunces;src:url(/fonts/Fraunces_800ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_600SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_800ExtraBold.ttf);font-weight:800;font-display:swap}
 :root{--tinta:#10130f;--papel:#f3f1ea;--lima:#c6f24e;--gris:#5c6157;--linea:#10130f1f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}

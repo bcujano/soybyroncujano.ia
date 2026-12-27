@@ -65,11 +65,13 @@ TEXTOS = {
 
 def pagina(lang, t):
     e = escape
+    r = "../" if lang == "en" else ""  # rutas relativas: sirven con o sin dominio propio
+    otro = "../" if lang == "en" else "en/"
     agenda = wa(t["msg_agenda"])
     cifras = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in t["cifras"])
-    pilares = "".join(f'<article><figure><img src="/img/{i}.webp" alt="" loading="lazy"></figure><div><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for i, a, b in t["pilares"])
+    pilares = "".join(f'<article><figure><img src="{r}img/{i}.webp" alt="" loading="lazy"></figure><div><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for i, a, b in t["pilares"])
     fotos = ("paysage-acceso", "obra-maestro-planos", "obra-losa-montanas", "taller-pizarra")
-    obras = "".join(f'<figure><img src="/img/{f}.webp" alt="{e(a)}" loading="lazy"></figure>' for f, a in zip(fotos, t["alts"]))
+    obras = "".join(f'<figure><img src="{r}img/{f}.webp" alt="{e(a)}" loading="lazy"></figure>' for f, a in zip(fotos, t["alts"]))
     productos = "".join(f'<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div><a class="boton lima" href="{wa(t["msg_compra"] + a)}">{e(t["pedir"])}</a></li>' for a, b in t["productos"])
     n = t["nav"]
     return f"""<!doctype html>
@@ -86,16 +88,16 @@ def pagina(lang, t):
 <meta property="og:description" content="{e(t["desc"])}">
 <meta property="og:image" content="{SITIO}/img/compartir.jpg">
 <meta property="og:url" content="{SITIO}{t["ruta"]}">
-<link rel="stylesheet" href="/estilos.css">
+<link rel="stylesheet" href="{r}estilos.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITIO}","image":"{SITIO}/img/retrato.webp","sameAs":["{INSTAGRAM}"]}}</script>
 </head>
 <body>
-<header class="caja"><strong>Byron Cujano</strong><nav><a href="#hago">{e(n[0])}</a><a href="#obra">{e(n[1])}</a><a href="#comprar">{e(n[2])}</a><a href="#agendar">{e(n[3])}</a><a class="idioma" href="{t["otro"]}">{t["otro_txt"]}</a></nav></header>
+<header class="caja"><strong>Byron Cujano</strong><nav><a href="#hago">{e(n[0])}</a><a href="#obra">{e(n[1])}</a><a href="#comprar">{e(n[2])}</a><a href="#agendar">{e(n[3])}</a><a class="idioma" href="{otro}">{t["otro_txt"]}</a></nav></header>
 <main>
 <div class="caja portada">
 <div><p class="rotulo">{e(t["rotulo"])}</p><h1>{e(t["h1"])}</h1><p class="entrada">{e(t["entrada"])}</p>
 <div class="botones"><a class="boton" href="{agenda}">{e(t["agendar"])}</a><a class="boton claro" href="#comprar">{e(t["comprar"])}</a></div></div>
-<figure><img src="/img/retrato.webp" alt="Byron Cujano" fetchpriority="high"></figure>
+<figure><img src="{r}img/retrato.webp" alt="Byron Cujano" fetchpriority="high"></figure>
 </div>
 <div class="caja"><div class="cifras">{cifras}</div></div>
 <section id="hago"><div class="caja"><p class="rotulo">{e(t["hago"])}</p><h2>{e(t["hago_h"])}</h2><div class="tres">{pilares}</div></div></section>
