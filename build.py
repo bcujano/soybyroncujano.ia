@@ -90,7 +90,7 @@ def render(t):
 <meta property="og:description" content="{t['desc']}">
 <meta property="og:url" content="{SITE}{t['url']}">
 <meta property="og:image" content="{SITE}/img/compartir.jpg">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/estilos.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITE}","sameAs":["{INSTAGRAM}","{LINKEDIN}"]}}</script>
 </head>
 <body>
@@ -118,7 +118,7 @@ def render(t):
 """
 
 
-root = Path(__file__).parent
+root = Path(__file__).parent / "public"
 (root / "index.html").write_text(render(ES), encoding="utf-8")
 (root / "en").mkdir(exist_ok=True)
 (root / "en" / "index.html").write_text(render(EN), encoding="utf-8")
