@@ -1,119 +1,124 @@
-"""Genera public/index.html (es) y public/en/index.html. Uso: python3 build.py"""
-from html import escape
+#!/usr/bin/env python3
+"""Genera index.html (español) y en/index.html (inglés). Edita los textos aquí y corre: python3 build.py"""
 from pathlib import Path
 from urllib.parse import quote
 
-SITIO = "https://byroncujano.company"
 WHATSAPP = "593963970078"
-INSTAGRAM = "https://www.instagram.com/soybyroncujano/"
+SITE = "https://byroncujano.company"
+INSTAGRAM = "https://www.instagram.com/soybyroncujano"
+LINKEDIN = "https://www.linkedin.com/in/byroncujano"
 
-def wa(mensaje):
-    return f"https://wa.me/{WHATSAPP}?text={quote(mensaje)}"
+ES = dict(
+    lang="es", url="/", other="/en/", other_label="EN",
+    title="Byron Cujano · Empresario inmobiliario con IA propia",
+    desc="Empresario inmobiliario en Quito. Creé mi propio sistema de inteligencia artificial y enseño a hacerlo.",
+    nav=["Trayectoria", "Qué hago", "Contacto"],
+    kicker="Quito, Ecuador · Empresario inmobiliario",
+    h1="Creé mi propio sistema de IA superinteligente. <em>Y enseño a hacerlo.</em>",
+    lead="Analizo el predio, diseño, construyo y vendo con sistemas de inteligencia artificial que creé para mi propia operación.",
+    cta1="Hablemos por WhatsApp", cta2="Ver qué hago",
+    hello="Hola Byron, vi tu página y quiero conversar.",
+    about_t="Quién soy",
+    about="Empresario, constructor y corredor de bienes raíces. Llevo cada proyecto <em>de la idea a la venta y la entrega</em> con sistemas de inteligencia artificial que yo mismo diseñé. Así trabajo, y así lo enseño.",
+    creds=[("321", "Fundador de 321 Soluciones Inmobiliarias"), ("ACBR-B 280", "Licencia profesional de corredor de bienes raíces"), ("Obra", "Maestro en Construcción Civil"), ("AiUDA", "Sistemas de IA para empresas")],
+    turn="Ninguna herramienta del mercado estaba a la altura de mi operación. <em>Así que construí las mías.</em>",
+    do_t="Qué puedo hacer por ti",
+    cards=[
+        ("propiedad-edificio", "Proyectos inmobiliarios", "¿Tienes un predio, capital para invertir o un inmueble para vender? Primero validamos normativa, factibilidad y rentabilidad. Después construimos.", "Hablar de un proyecto", "Hola Byron, quiero hablar de un proyecto inmobiliario."),
+        ("reunion-cliente", "IA para tu empresa", "Con AiUDA pongo a trabajar en tu empresa sistemas que atienden, dan seguimiento y ordenan tu operación todos los días.", "Quiero IA en mi empresa", "Hola Byron, quiero sistemas de IA para mi empresa."),
+        ("taller-pizarra", "Aprende a hacerlo", "En iAcademy enseño a usar y construir sistemas de inteligencia artificial aplicados a negocios reales.", "Quiero aprender", "Hola Byron, quiero aprender a construir con IA."),
+        ("retrato-calle", "Charlas y alianzas", "Conferencias, entrevistas y alianzas sobre inmobiliaria, construcción e inteligencia artificial.", "Invitarme o proponer", "Hola Byron, quiero invitarte a una charla o proponerte una alianza."),
+    ],
+    work_t="En obra", captions=["Revisando planos en obra", "Leyendo el predio", "Le Paysage"],
+    end_t="Tu próximo proyecto empieza con una conversación",
+    photo="Byron Cujano",
+)
 
-TEXTOS = {
- "es": dict(
-  ruta="/", otro="/en/", otro_txt="EN",
-  titulo="Byron Cujano · Desarrollador inmobiliario experto en IA",
-  desc="Desarrollo inmobiliario, construcción e inteligencia artificial desde Quito, Ecuador. Agenda una consultoría con Byron Cujano.",
-  nav=("Lo que hago", "Obra", "Comprar", "Agendar"),
-  rotulo="Quito, Ecuador",
-  h1="Desarrollador inmobiliario experto en inteligencia artificial",
-  entrada="Soy Byron Cujano. Diseño, construyo y vendo proyectos inmobiliarios, y creo los sistemas de IA que los hacen avanzar.",
-  agendar="Agendar una consultoría", comprar="Ver qué puedes comprar",
-  msg_agenda="Hola Byron, quiero agendar una consultoría.",
-  cifras=(("$480.000","Le Paysage, proyecto terminado y entregado"),("ACBR-B 280","Licencia profesional de corredor de bienes raíces"),("Maestro","en Construcción Civil")),
-  hago="Lo que hago", hago_h="Del terreno al sistema",
-  pilares=(("propiedad-edificio","Desarrollo y corretaje","Estructuro proyectos residenciales y comerciales, y acompaño compras, ventas y arriendos."),
-           ("obra-equipo-planos","Construcción","Planos, presupuesto y dirección de obra, con el detalle revisado en el sitio."),
-           ("reunion-cliente","Sistemas de IA","Con AiUDA creo agentes y automatizaciones para que las empresas atiendan y vendan mejor.")),
-  proy="Obra", proy_h="En el terreno, no solo en pantalla",
-  alts=("Acceso al edificio Le Paysage","Byron revisando planos en obra","Losa en construcción frente a las montañas","Byron explicando en una pizarra durante un taller"),
-  tienda="Comprar", tienda_h="Elige cómo empezar",
-  productos=(("Informe de tu lote","Normativa y datos clave de un terreno en Quito."),
-             ("Estudio de factibilidad","Escenarios para saber qué conviene construir."),
-             ("Sistema de IA para tu empresa","Atención, seguimiento y ventas automatizadas."),
-             ("Formación en IA","Talleres y cursos de iAcademy.")),
-  pedir="Comprar por WhatsApp", msg_compra="Hola Byron, quiero comprar: ",
-  cierre="Hablemos de tu proyecto", cierre_p="Cuéntame si es un terreno, una obra, una propiedad o tu empresa. Coordinamos día y hora por WhatsApp.",
- ),
- "en": dict(
-  ruta="/en/", otro="/", otro_txt="ES",
-  titulo="Byron Cujano · Real estate developer and AI expert",
-  desc="Real estate development, construction and artificial intelligence from Quito, Ecuador. Book a consultation with Byron Cujano.",
-  nav=("What I do", "On site", "Buy", "Book"),
-  rotulo="Quito, Ecuador",
-  h1="Real estate developer with deep AI expertise",
-  entrada="I'm Byron Cujano. I design, build and sell real estate projects, and I create the AI systems that move them forward.",
-  agendar="Book a consultation", comprar="See what you can buy",
-  msg_agenda="Hi Byron, I'd like to book a consultation.",
-  cifras=(("$480,000","Le Paysage, completed and delivered"),("ACBR-B 280","Licensed real estate broker (Ecuador)"),("Master","Craftsman in Civil Construction")),
-  hago="What I do", hago_h="From land to system",
-  pilares=(("propiedad-edificio","Development and brokerage","I structure residential and commercial projects and support sales, purchases and rentals."),
-           ("obra-equipo-planos","Construction","Drawings, budgeting and site management, with every detail checked on site."),
-           ("reunion-cliente","AI systems","Through AiUDA I build agents and automations that help companies serve and sell better.")),
-  proy="On site", proy_h="On the ground, not just on screen",
-  alts=("Entrance to the Le Paysage building","Byron reviewing drawings on site","Slab under construction facing the mountains","Byron at a whiteboard during a workshop"),
-  tienda="Buy", tienda_h="Choose where to start",
-  productos=(("Land plot report","Zoning rules and key data for a plot in Quito."),
-             ("Feasibility study","Scenarios to decide what is worth building."),
-             ("AI system for your company","Automated service, follow-up and sales."),
-             ("AI training","iAcademy workshops and courses.")),
-  pedir="Buy via WhatsApp", msg_compra="Hi Byron, I'd like to buy: ",
-  cierre="Let's talk about your project", cierre_p="Tell me whether it's land, a build, a property or your company. We'll set a date and time on WhatsApp.",
- ),
-}
+EN = dict(
+    lang="en", url="/en/", other="/", other_label="ES",
+    title="Byron Cujano · Real estate entrepreneur with his own AI",
+    desc="Real estate entrepreneur in Quito. I built my own artificial intelligence system and I teach how to build it.",
+    nav=["Background", "What I do", "Contact"],
+    kicker="Quito, Ecuador · Real estate entrepreneur",
+    h1="I built my own super-intelligent AI system. <em>And I teach how to build it.</em>",
+    lead="I analyze the land, design, build and sell with artificial intelligence systems I created for my own operation.",
+    cta1="Message me on WhatsApp", cta2="See what I do",
+    hello="Hi Byron, I saw your website and would like to talk.",
+    about_t="Who I am",
+    about="Entrepreneur, builder and licensed real estate broker. I take every project <em>from the idea to the sale and handover</em> with artificial intelligence systems I designed myself. That is how I work, and how I teach it.",
+    creds=[("321", "Founder of 321 Soluciones Inmobiliarias"), ("ACBR-B 280", "Licensed real estate broker (Ecuador)"), ("Build", "Master craftsman in civil construction"), ("AiUDA", "AI systems for companies")],
+    turn="No tool on the market was up to the level of my operation. <em>So I built my own.</em>",
+    do_t="What I can do for you",
+    cards=[
+        ("propiedad-edificio", "Real estate projects", "Do you have land, capital to invest or a property to sell? First we validate zoning, feasibility and profitability. Then we build.", "Discuss a project", "Hi Byron, I want to discuss a real estate project."),
+        ("reunion-cliente", "AI for your company", "Through AiUDA I put systems to work in your company that answer, follow up and organize your operation every day.", "I want AI in my company", "Hi Byron, I want AI systems for my company."),
+        ("taller-pizarra", "Learn to build it", "At iAcademy I teach how to use and build artificial intelligence systems for real businesses.", "I want to learn", "Hi Byron, I want to learn to build with AI."),
+        ("retrato-calle", "Talks and partnerships", "Conferences, interviews and partnerships on real estate, construction and artificial intelligence.", "Invite me or propose", "Hi Byron, I want to invite you to speak or propose a partnership."),
+    ],
+    work_t="On site", captions=["Reviewing drawings on site", "Reading the land", "Le Paysage"],
+    end_t="Your next project starts with a conversation",
+    photo="Byron Cujano",
+)
 
-def pagina(lang, t):
-    e = escape
-    r = "../" if lang == "en" else ""  # rutas relativas: sirven con o sin dominio propio
-    otro = "../" if lang == "en" else "en/"
-    agenda = wa(t["msg_agenda"])
-    cifras = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in t["cifras"])
-    pilares = "".join(f'<article><figure><img src="{r}img/{i}.webp" alt="" loading="lazy"></figure><div><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for i, a, b in t["pilares"])
-    fotos = ("paysage-acceso", "obra-maestro-planos", "obra-losa-montanas", "taller-pizarra")
-    obras = "".join(f'<figure><img src="{r}img/{f}.webp" alt="{e(a)}" loading="lazy"></figure>' for f, a in zip(fotos, t["alts"]))
-    productos = "".join(f'<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div><a class="boton lima" href="{wa(t["msg_compra"] + a)}">{e(t["pedir"])}</a></li>' for a, b in t["productos"])
-    n = t["nav"]
-    return f"""<!doctype html>
-<html lang="{lang}">
+
+def wa(msg):
+    return f"https://wa.me/{WHATSAPP}?text={quote(msg)}"
+
+
+def render(t):
+    creds = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in t["creds"])
+    cards = "".join(
+        f'<article><img src="/img/{img}.webp" alt="" loading="lazy"><div><h3>{h}</h3><p>{p}</p>'
+        f'<a class="link" href="{wa(m)}" target="_blank" rel="noopener">{b} →</a></div></article>'
+        for img, h, p, b, m in t["cards"])
+    shots = "".join(
+        f'<figure><img src="/img/{img}.webp" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+        for img, c in zip(["obra-maestro-planos", "obra-losa-montanas", "paysage-acceso"], t["captions"]))
+    hello = wa(t["hello"])
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t["titulo"])}</title>
-<meta name="description" content="{e(t["desc"])}">
-<link rel="canonical" href="{SITIO}{t["ruta"]}">
-<link rel="alternate" hreflang="es" href="{SITIO}/">
-<link rel="alternate" hreflang="en" href="{SITIO}/en/">
-<meta property="og:title" content="{e(t["titulo"])}">
-<meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="{SITIO}/img/compartir.jpg">
-<meta property="og:url" content="{SITIO}{t["ruta"]}">
-<link rel="stylesheet" href="{r}estilos.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITIO}","image":"{SITIO}/img/retrato.webp","sameAs":["{INSTAGRAM}"]}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t['title']}</title>
+<meta name="description" content="{t['desc']}">
+<link rel="canonical" href="{SITE}{t['url']}">
+<link rel="alternate" hreflang="es" href="{SITE}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{t['title']}">
+<meta property="og:description" content="{t['desc']}">
+<meta property="og:url" content="{SITE}{t['url']}">
+<meta property="og:image" content="{SITE}/img/compartir.jpg">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITE}","sameAs":["{INSTAGRAM}","{LINKEDIN}"]}}</script>
 </head>
 <body>
-<header class="caja"><strong>Byron Cujano</strong><nav><a href="#hago">{e(n[0])}</a><a href="#obra">{e(n[1])}</a><a href="#comprar">{e(n[2])}</a><a href="#agendar">{e(n[3])}</a><a class="idioma" href="{otro}">{t["otro_txt"]}</a></nav></header>
+<header>
+<a class="brand" href="{t['url']}">Byron Cujano</a>
+<nav><a href="#about">{t['nav'][0]}</a><a href="#do">{t['nav'][1]}</a><a href="#contact">{t['nav'][2]}</a><a class="lang" href="{t['other']}">{t['other_label']}</a></nav>
+</header>
 <main>
-<div class="caja portada">
-<div><p class="rotulo">{e(t["rotulo"])}</p><h1>{e(t["h1"])}</h1><p class="entrada">{e(t["entrada"])}</p>
-<div class="botones"><a class="boton" href="{agenda}">{e(t["agendar"])}</a><a class="boton claro" href="#comprar">{e(t["comprar"])}</a></div></div>
-<figure><img src="{r}img/retrato.webp" alt="Byron Cujano" fetchpriority="high"></figure>
-</div>
-<div class="caja"><div class="cifras">{cifras}</div></div>
-<section id="hago"><div class="caja"><p class="rotulo">{e(t["hago"])}</p><h2>{e(t["hago_h"])}</h2><div class="tres">{pilares}</div></div></section>
-<section id="obra"><div class="caja"><p class="rotulo">{e(t["proy"])}</p><h2>{e(t["proy_h"])}</h2><div class="obras">{obras}</div></div></section>
-<section id="comprar" class="oscuro"><div class="caja"><p class="rotulo">{e(t["tienda"])}</p><h2>{e(t["tienda_h"])}</h2><ul class="lista">{productos}</ul></div></section>
-<section id="agendar" class="agenda"><div class="caja"><h2>{e(t["cierre"])}</h2><p>{e(t["cierre_p"])}</p><a class="boton" href="{agenda}">{e(t["agendar"])}</a></div></section>
+<section class="hero">
+<div><p class="kicker">{t['kicker']}</p><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
+<p class="actions"><a class="btn" href="{hello}" target="_blank" rel="noopener">{t['cta1']}</a><a class="btn ghost" href="#do">{t['cta2']}</a></p></div>
+<img src="/img/retrato.webp" alt="{t['photo']}" fetchpriority="high">
+</section>
+<section id="about"><h2>{t['about_t']}</h2><p class="big">{t['about']}</p><ul class="creds">{creds}</ul></section>
+<section class="turn"><p>{t['turn']}</p></section>
+<section id="do"><h2>{t['do_t']}</h2><div class="cards">{cards}</div></section>
+<section><h2>{t['work_t']}</h2><div class="shots">{shots}</div></section>
+<section id="contact" class="end"><h2>{t['end_t']}</h2>
+<p class="actions"><a class="btn" href="{hello}" target="_blank" rel="noopener">{t['cta1']}</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
+</section>
 </main>
-<footer><div class="caja"><span>© Byron Cujano</span><a href="{INSTAGRAM}">Instagram @soybyroncujano</a></div></footer>
+<footer>© Byron Cujano · Quito, Ecuador</footer>
 </body>
 </html>
 """
 
-raiz = Path(__file__).parent / "public"
-for lang, t in TEXTOS.items():
-    destino = raiz / t["ruta"].strip("/")
-    destino.mkdir(parents=True, exist_ok=True)
-    (destino / "index.html").write_text(pagina(lang, t), encoding="utf-8")
-(raiz / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n")
-(raiz / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITIO}{t['ruta']}</loc></url>" for t in TEXTOS.values()) + "</urlset>\n")
+
+root = Path(__file__).parent
+(root / "index.html").write_text(render(ES), encoding="utf-8")
+(root / "en").mkdir(exist_ok=True)
+(root / "en" / "index.html").write_text(render(EN), encoding="utf-8")
