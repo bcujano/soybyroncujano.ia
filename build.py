@@ -3,10 +3,9 @@
 from pathlib import Path
 from urllib.parse import quote
 
-WHATSAPP = "593963970078"
+WHATSAPP = "593963987124"
 SITE = "https://byroncujano.company"
 INSTAGRAM = "https://www.instagram.com/soybyroncujano"
-LINKEDIN = "https://www.linkedin.com/in/byroncujano"
 
 ES = dict(
     lang="es", url="/byron/", other="/byron/en/", other_label="EN",
@@ -95,7 +94,7 @@ def render(t):
 <meta property="og:url" content="{SITE}{t['url']}">
 <meta property="og:image" content="{SITE}/img/compartir.jpg">
 <link rel="stylesheet" href="/estilos.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITE}","sameAs":["{INSTAGRAM}","{LINKEDIN}"]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Byron Cujano","url":"{SITE}","sameAs":["{INSTAGRAM}"]}}</script>
 </head>
 <body>
 <header>
@@ -113,7 +112,7 @@ def render(t):
 <section id="do"><h2>{t['do_t']}</h2><div class="cards">{cards}</div></section>
 <section><h2>{t['work_t']}</h2><div class="shots">{shots}</div></section>
 <section id="contact" class="end"><h2>{t['end_t']}</h2>
-<p class="actions"><a class="btn" href="{hello}" target="_blank" rel="noopener">{t['cta1']}</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
+<p class="actions"><a class="btn" href="{hello}" target="_blank" rel="noopener">{t['cta1']}</a><a class="btn ghost" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
 </section>
 </main>
 <footer>© Byron Cujano · Quito, Ecuador</footer>
