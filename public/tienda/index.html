@@ -27,8 +27,22 @@
     <label>Ciudad y dirección de entrega<input name="direccion" required autocomplete="street-address"></label>
     <button type="submit" value="paypal" hidden>Pagar con PayPal</button>
     <button type="submit" value="payphone" hidden>Pagar con tarjeta (PayPhone)</button>
+    <button type="submit" value="transferencia">Pagar por transferencia</button>
     <button type="submit" value="whatsapp">Pedir por WhatsApp</button>
   </form>
+  <section id="banco" hidden>
+    <h3>Transfiere a esta cuenta</h3>
+    <dl>
+      <dt>Banco</dt><dd>Produbanco</dd>
+      <dt>Cuenta corriente</dt><dd>27059138411</dd>
+      <dt>A nombre de</dt><dd>TRES DOS UNO SOLUCIONES INMOBILIARIAS SAS</dd>
+      <dt>RUC</dt><dd>1793232459001</dd>
+      <dt>Valor</dt><dd id="valor"></dd>
+      <dt>Referencia</dt><dd id="ref"></dd>
+    </dl>
+    <p>Envía el comprobante para confirmar tu pedido. Lo despachamos cuando el pago esté acreditado.</p>
+    <a id="comprobante" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+  </section>
 </dialog>
 <script src="/tienda/tienda.js"></script>
 </body>

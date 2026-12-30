@@ -27,6 +27,7 @@ function pintar() {
     nodo('button', { type: 'button', textContent: '−', ariaLabel: `Quitar ${p.nombre}`, onclick: () => poner(p.id, p.q - 1) }))))
   $('#total').textContent = elegidos().length ? `Total: ${plata(total())}` : 'Todavía no agregas nada.'
   $('#datos').hidden = !elegidos().length
+  $('#banco').hidden = true
 }
 
 const pedido = (extra) => [extra, ...elegidos().map((p) => `${p.q} × ${p.nombre} (${plata(p.precio * p.q)})`), `Total: ${plata(total())}`,
@@ -45,6 +46,15 @@ $('#datos').onsubmit = async (e) => {
   e.preventDefault()
   const metodo = e.submitter.value
   if (metodo === 'whatsapp') { location.href = WA(pedido('Hola Byron, quiero hacer este pedido:')); return }
+  if (metodo === 'transferencia') {
+    const ref = `TB-${Date.now().toString(36).slice(-6).toUpperCase()}`
+    $('#valor').textContent = plata(total())
+    $('#ref').textContent = ref
+    $('#comprobante').href = WA(pedido(`Hola Byron, pago por transferencia este pedido (ref. ${ref}). Adjunto el comprobante:`))
+    $('#banco').hidden = false
+    $('#banco').scrollIntoView({ behavior: 'smooth' })
+    return
+  }
   e.submitter.disabled = true
   try {
     const j = await pago({ metodo, items: elegidos().map((p) => ({ id: p.id, q: p.q })) })
