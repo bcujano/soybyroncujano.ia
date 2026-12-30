@@ -1,7 +1,7 @@
 {
  "private": true,
  "scripts": {
-  "build": "node hub.mjs && python3 ../build.py"
+  "build": "node hub.mjs && node landings.mjs && python3 ../build.py"
  },
  "dependencies": {
   "react": "^19.2.4",

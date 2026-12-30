@@ -53,18 +53,18 @@ const OBRA = [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 50.000', 
 const MITAD = [['¿Tienes el 50 % del presupuesto disponible de inmediato?', 'Do you have 50% of the budget available right now?'], siNo('serio')]
 const conDinero = (cuanto, montos, cuando) => [[cuanto, montos], MITAD, [cuando, PLAZOS]]
 const SERVICIOS = [
-  { n: ['Desarrollo inmobiliario desde 0', 'Real estate development from scratch'], url: 'https://www.321archlab.com',
+  { n: ['Desarrollo inmobiliario desde 0', 'Real estate development from scratch'], url: '/desarrollo/',
     q: conDinero(['¿Con cuánto cuentas para arrancar? (USD)', 'How much can you start with? (USD)'], OBRA, ['¿Cuándo quieres arrancar el proyecto?', 'When do you want to start?']) },
   { n: ['Aportar mi terreno', 'Contribute my land'], url: `${CRM}/aportantes`,
     q: [[['¿Cuánto vale tu terreno? (USD)', 'What is your land worth? (USD)'], [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 80.000', '15,000 to 80,000'], ['80.000 a 200.000', '80,000 to 200,000'], ['Más de 200.000', 'Over 200,000']]],
       [['¿Cuándo podrías aportarlo?', 'When could you contribute it?'], [['Ya, tiene escrituras', 'Now, the title is ready'], ['En máximo 8 semanas', 'Within 8 weeks'], ['En más de 8 semanas', 'In more than 8 weeks', 'tiempo'], ['Tiene temas legales pendientes', 'It has pending legal issues', 'tiempo']]]] },
-  { n: ['Invertir en un proyecto', 'Invest in a project'], url: 'https://www.321archlab.com',
+  { n: ['Invertir en un proyecto', 'Invest in a project'], url: '/inversion/',
     q: conDinero(['¿Cuánto quieres invertir? (USD)', 'How much do you want to invest? (USD)'], [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 50.000', '15,000 to 50,000'], ['50.000 a 100.000', '50,000 to 100,000'], ['Más de 100.000', 'Over 100,000']], ['¿Cuándo quieres invertir?', 'When do you want to invest?']) },
-  { n: ['Construcción llave en mano', 'Turnkey construction'], url: 'https://www.321archlab.com',
+  { n: ['Construcción llave en mano', 'Turnkey construction'], url: '/llave-en-mano/',
     q: conDinero(['¿Qué presupuesto tienes para la obra? (USD)', 'What is your construction budget? (USD)'], OBRA, ['¿Cuándo quieres iniciar la obra?', 'When do you want to break ground?']) },
   { n: ['Sistema IA para mi empresa', 'AI system for my company'], url: `${CRM}/sistema`,
     q: conDinero(['¿Cuánto puedes invertir en el sistema? (USD)', 'How much can you invest in the system? (USD)'], [['Menos de 1.000', 'Under 1,000', 'monto'], ['1.000 a 3.000', '1,000 to 3,000'], ['3.000 a 10.000', '3,000 to 10,000'], ['Más de 10.000', 'Over 10,000']], ['¿Cuándo quieres implementarlo?', 'When do you want to deploy it?']) },
-  { n: ['Corretaje (vender mi propiedad)', 'Brokerage (sell my property)'], url: 'https://www.321archlab.com',
+  { n: ['Corretaje (vender mi propiedad)', 'Brokerage (sell my property)'], url: '/corretaje/',
     q: [[['¿Nos das la exclusiva? (obligatorio)', 'Will you sign an exclusive agreement? (required)'], siNo('corretaje')],
       [['¿Aceptas nuestro avalúo? (obligatorio)', 'Do you accept our appraisal? (required)'], siNo('corretaje')],
       [['¿Aceptas publicar al precio de mercado, no al precio que tú quieras?', 'Do you accept listing at market price, not your own price?'], siNo('corretaje')],
@@ -156,6 +156,13 @@ function pagina(idioma) {
 <meta property="og:url" content="${SITIO}${ruta}">
 <meta property="og:image" content="${SITIO}/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${SITIO}/#web`, url: `${SITIO}/`, name: 'Byron Cujano' },
+  { '@type': 'ProfilePage', url: `${SITIO}${ruta}`, inLanguage: idioma, mainEntity: { '@id': `${SITIO}/#byron` } },
+  { '@type': 'Person', '@id': `${SITIO}/#byron`, name: 'Byron Cujano', alternateName: 'soybyroncujano.ia', url: `${SITIO}/`, image: `${SITIO}/img/compartir.jpg`, description: t.desc,
+    jobTitle: idioma === 'es' ? 'Empresario inmobiliario' : 'Real estate entrepreneur', address: { '@type': 'PostalAddress', addressLocality: 'Quito', addressCountry: 'EC' },
+    worksFor: { '@type': 'Organization', name: '321 Soluciones Inmobiliarias', url: 'https://www.321archlab.com' }, sameAs: REDES.slice(0, 3).map((r) => r[1]) },
+] })}</script>
 <link rel="stylesheet" href="/hub.css">
 </head>
 <body>

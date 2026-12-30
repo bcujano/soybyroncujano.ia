@@ -10,6 +10,11 @@ document.querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('cl
 }))
 d.querySelector('.cerrar').addEventListener('click', () => d.close())
 d.addEventListener('click', (e) => { if (e.target === d) d.close() })
+// Las landings enlazan a /?servicio=N para abrir el formulario con ese servicio elegido.
+const pedido = new URLSearchParams(location.search).get('servicio')
+if (pedido !== null && grupos.some((g) => g.dataset.s === pedido)) {
+  form.elements.servicio.value = pedido; elegir(); d.showModal(); window.medir?.('filtro_abierto')
+}
 form.addEventListener('submit', (e) => {
   e.preventDefault()
   const g = grupos.find((x) => !x.disabled)
