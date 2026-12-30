@@ -36,8 +36,8 @@ const T = {
 }
 
 // Filtro de la llamada: solo pasa a WhatsApp quien cumple los dos requisitos (true = califica). Ajustar aquí.
-const MONTOS = [['Menos de 1.000', 'Under 1,000', false], ['1.000 a 5.000', '1,000 to 5,000', false], ['5.000 a 20.000', '5,000 to 20,000', true], ['Más de 20.000', 'Over 20,000', true]]
-const PLAZOS = [['Este mes', 'This month', true], ['En 1 a 3 meses', 'In 1 to 3 months', true], ['En más de 3 meses', 'In more than 3 months', false], ['Solo estoy averiguando', 'Just looking', false]]
+const MONTOS = [['Menos de 5.000', 'Under 5,000', false], ['5.000 a 14.999', '5,000 to 14,999', false], ['15.000 a 50.000', '15,000 to 50,000', true], ['Más de 50.000', 'Over 50,000', true]]
+const PLAZOS = [['Este mes', 'This month', true], ['En 1 a 2 meses', 'In 1 to 2 months', true], ['En 3 a 6 meses', 'In 3 to 6 months', false], ['Solo estoy averiguando', 'Just looking', false]]
 
 function formulario(t, en) {
   const f = t.form
