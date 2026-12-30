@@ -19,7 +19,7 @@ const REDES = [
 ]
 const T = {
   es: { titulo: 'Byron Cujano · Inmobiliario + inteligencia artificial', desc: 'Byron Cujano, empresario inmobiliario en Quito: creó su propio sistema de inteligencia artificial y enseña a armarlo.',
-    otro: ['/en/', 'EN'], chip: 'Empresario<br>inmobiliario', lema: ['Inmobiliario', 'IA', 'Formación'], bio: 'Construí mi propio sistema de IA para vender y construir. Hoy enseño a armarlo.',
+    otro: ['/en/', 'EN'], chip: 'Empresario<br>inmobiliario', frase: 'Creé mi propio sistema de IA. <em>Y enseño a hacerlo.</em>', lema: ['Inmobiliario', 'IA', 'Formación'], bio: 'Construí mi propio sistema de IA para vender y construir. Hoy enseño a armarlo.',
     trabaja: 'Trabaja conmigo', historia: 'Mi historia', destacado: 'Destacado', g: ['321 Soluciones Inmobiliarias', 'Del predio a la llave'],
     l: [['Tu Hotel Container', 'Para tu Airbnb'], ['321 INMO', 'Negocios inteligentes'], ['AiUDA', 'IA para tu empresa']],
     ia: ['Muy pronto en Skool', 'iAcademy', 'Cursos, libros y reels'], m: ['Mentoría y consultoría', 'Diseñemos tu sistema de IA', 'Conocer'],
@@ -27,7 +27,7 @@ const T = {
     dev: [['Aportante', 'Aporta tu terreno'], ['Inversionista', 'Invierte en proyectos']], ser: [['Llave en mano', 'Construimos todo'], ['Corretaje', 'Vende o compra'], ['Administración', 'Cuidamos tu inmueble']],
     hablemos: 'Hablemos', hsub: 'Elige por dónde seguirme o escríbeme.', volver: 'Inicio', msg: (x) => `Hola Byron, quiero información de ${x}.`, agenda: 'Hola Byron, quiero agendar una reunión para contratarte.' },
   en: { titulo: 'Byron Cujano · Real estate + artificial intelligence', desc: 'Byron Cujano, real estate entrepreneur in Quito: built his own AI system and teaches how to build it.',
-    otro: ['/', 'ES'], chip: 'Real estate<br>entrepreneur', lema: ['Real estate', 'AI', 'Training'], bio: 'I built my own AI system to sell and build. Now I teach how to build it.',
+    otro: ['/', 'ES'], chip: 'Real estate<br>entrepreneur', frase: 'I built my own AI system. <em>And I teach how.</em>', lema: ['Real estate', 'AI', 'Training'], bio: 'I built my own AI system to sell and build. Now I teach how to build it.',
     trabaja: 'Work with me', historia: 'My story', destacado: 'Featured', g: ['321 Soluciones Inmobiliarias', 'From land to keys'],
     l: [['Your Container Hotel', 'For your Airbnb'], ['321 INMO', 'Smart real estate'], ['AiUDA', 'AI for your company']],
     ia: ['Coming soon on Skool', 'iAcademy', 'Courses, books and reels'], m: ['Mentoring and consulting', 'Let us design your AI system', 'Explore'],
@@ -48,20 +48,19 @@ function pagina(idioma) {
 
   const p1 = `${cabeza(a(t.otro[0], 'redondo vidrio', t.otro[1]))}
   <div class="heroe">
-    <div class="orbita" aria-hidden="true"><i></i><i></i></div>
-    <div class="marco" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
-    <div class="cara"><img src="/img/byron-hero.webp" alt="Byron Cujano" width="720" height="880" fetchpriority="high"></div>
-    <div class="brillo" aria-hidden="true"></div>
-    <span class="bola b1"></span><span class="bola b2"></span><span class="bola b3"></span><span class="bola b4"></span>
-    <span class="chip vidrio">${t.chip}${I.Sparkles}</span>
+    <b class="gigante" aria-hidden="true">BYRON</b>
+    <img src="/img/byron-hero.webp" alt="Byron Cujano" fetchpriority="high">
+    <span class="chip vidrio">${I.Sparkles}${t.chip.replace('<br>', ' ')}</span>
+    <nav class="redes vidrio">${REDES.map(([i, u, n]) => a(u, '', I[i], ` aria-label="${n}"`)).join('')}<hr>${a('https://www.instagram.com/tresdosuno.inmo/', '', I.Building2, ' aria-label="Instagram @tresdosuno.inmo"')}</nav>
   </div>
-  <nav class="redes">${REDES.map(([i, u, n]) => a(u, '', I[i], ` aria-label="${n}"`)).join('')}<hr>${a('https://www.instagram.com/tresdosuno.inmo/', '', I.Building2, ' aria-label="Instagram @tresdosuno.inmo"')}</nav>
-  <h1>Byron Cujano<span class="check">${I.BadgeCheck}</span></h1>
-  <p class="lema">${t.lema.join('<i>•</i>')}</p>
-  <p class="bio">${t.bio}</p>
-  <div class="botones">
-    ${a(WA(t.agenda), 'boton azul', `${I.CalendarCheck}<span>${t.trabaja}</span>${I.ArrowRight}`)}
-    ${a(historia, 'boton vidrio', `${I.User}<span>${t.historia}</span>`)}
+  <div class="texto">
+    <h1><span>Byron</span> Cujano<span class="check">${I.BadgeCheck}</span></h1>
+    <p class="frase">${t.frase}</p>
+    <p class="lema">${t.lema.join('<i>/</i>')}</p>
+    <div class="botones">
+      ${a(WA(t.agenda), 'boton naranja', `${I.CalendarCheck}<span>${t.trabaja}</span>${I.ArrowRight}`)}
+      ${a(historia, 'boton vidrio', `${I.User}<span>${t.historia}</span>`)}
+    </div>
   </div>
   <div class="bento">
     ${a('https://www.321archlab.com', 'grande', `<span class="pastilla">${I.Sparkles}${t.destacado}</span><strong>${t.g[0]}</strong><small>${t.g[1]}</small><i>${I.ArrowRight}</i>`)}
@@ -98,7 +97,7 @@ function pagina(idioma) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f0e8">
+<meta name="theme-color" content="#08090f">
 <title>${t.titulo}</title>
 <meta name="description" content="${t.desc}">
 <link rel="canonical" href="${SITIO}${ruta}">
