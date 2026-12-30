@@ -8,6 +8,11 @@ const aqui = path.dirname(fileURLToPath(import.meta.url))
 const I = JSON.parse(readFileSync(path.join(aqui, 'iconos.json')))
 I.Tiktok = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.2v13.4a2.9 2.9 0 1 1-2.1-2.8V9.3a6.1 6.1 0 1 0 5.3 6.1V8.7a7.6 7.6 0 0 0 4.4 1.4V6.9A4.4 4.4 0 0 1 16.6 2Z"/></svg>'
 
+const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
+I.ShoppingCart = svg('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5.1"/>')
+I.Sofa = svg('<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2M20 18v2"/>')
+I.Shirt = svg('<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2Z"/>')
+const TIENDA = JSON.parse(readFileSync(path.join(aqui, '..', 'public', 'tienda', 'productos.json')))
 const SITIO = 'https://byroncujano.company', CRM = 'https://crm.321archlab.com'
 const WA = (m) => `https://wa.me/593963987124?text=${encodeURIComponent(m)}`
 const REDES = [
@@ -15,6 +20,7 @@ const REDES = [
   ['Tiktok', 'https://www.tiktok.com/@soybyroncujano.ia', 'TikTok @soybyroncujano.ia'],
   ['Youtube', 'https://www.youtube.com/@inmoholic', 'YouTube @inmoholic'],
   ['MessageCircle', WA('Hola Byron, te escribo desde tu página.'), 'WhatsApp'],
+  ['ShoppingCart', '/tienda/', 'Tienda en línea'],
 ]
 const T = {
   es: { titulo: 'Byron Cujano · Inmobiliario + inteligencia artificial', desc: 'Byron Cujano, empresario inmobiliario en Quito: creó su propio sistema de inteligencia artificial y enseña a armarlo.',
@@ -24,7 +30,9 @@ const T = {
     ia: ['Muy pronto en Skool', 'iAcademy', 'Cursos, libros y reels'], m: ['Mentoría y consultoría', 'Diseñemos tu sistema de IA', 'Conocer'],
     fotos: 'Fotos: mi historia', desarrollo: 'Desarrollo', servicios: 'Servicios', sub: 'Negocios inmobiliarios inteligentes',
     dev: [['Aportante', 'Aporta tu terreno'], ['Inversionista', 'Invierte en proyectos']], ser: [['Llave en mano', 'Construimos todo'], ['Corretaje', 'Vende o compra'], ['Administración', 'Cuidamos tu inmueble']],
-    hablemos: 'Hablemos', hsub: 'Elige por dónde seguirme o escríbeme.', volver: 'Inicio', msg: (x) => `Hola Byron, quiero información de ${x}.`, form: { titulo: 'Trabajemos juntos', sub: 'Elige el servicio y responde dos preguntas.', para: '¿Qué necesitas?', elige: 'Elige una opción', enviar: 'Continuar', cerrar: 'Cerrar', noTitulo: 'Todavía no es el momento', noTexto: 'Cuando tengas el presupuesto y la fecha definidos, vuelve. Mientras tanto, sígueme: comparto lo que construyo.', noBoton: 'Seguirme en Instagram' } },
+    tienda: ['Mi tienda', 'Ver todo', ['Muebles', 'Ropa', 'Novedades', 'Tienda']],
+    form: { titulo: 'Trabajemos juntos', sub: 'Elige el servicio y responde. Si calificas, agendamos una videollamada.', nombre: 'Tu nombre', para: '¿Qué necesitas?', elige: 'Elige una opción', enviar: 'Continuar', cerrar: 'Cerrar', saludo: 'Hola Byron, califiqué en tu página y quiero agendar una videollamada.', siTitulo: 'Calificas', siTexto: 'Primero agenda tu videollamada y después conoce el servicio.', agendar: '1. Agendar videollamada', ver: '2. Ver el servicio', noTitulo: 'Todavía no es el momento', noBoton: 'Seguirme en Instagram',
+      motivos: { serio: 'Buscamos proyectos serios que quieran arrancar en máximo 8 semanas y que tengan el 50 % del presupuesto disponible de inmediato.', tiempo: 'Buscamos proyectos serios que quieran arrancar en máximo 8 semanas, con los papeles listos.', corretaje: 'En corretaje trabajamos solo con exclusiva, avalúo nuestro, precio de mercado, costo desde USD 500 y comisión del 4 al 5 % más IVA.', monto: 'Todavía no alcanzas el monto mínimo para este servicio. Cuando lo tengas, escríbeme.' } } },
   en: { titulo: 'Byron Cujano · Real estate + artificial intelligence', desc: 'Byron Cujano, real estate entrepreneur in Quito: built his own AI system and teaches how to build it.',
     otro: ['/', 'ES'], chip: 'Real estate <br>entrepreneur', frase: 'I joined real estate development with AI <em>and built my own super-intelligent system.</em>', lema: ['Real estate', 'AI', 'Training'], bio: 'I built my own AI system to sell and build. Now I teach how to build it.',
     trabaja: 'Work with me', historia: 'My story', destacado: 'My company', g: ['321 Soluciones Inmobiliarias', 'From land to keys'],
@@ -32,47 +40,55 @@ const T = {
     ia: ['Coming soon on Skool', 'iAcademy', 'Courses, books and reels'], m: ['Mentoring and consulting', 'Let us design your AI system', 'Explore'],
     fotos: 'Photos: my story', desarrollo: 'Development', servicios: 'Services', sub: 'Smart real estate business',
     dev: [['Land partner', 'Contribute your land'], ['Investor', 'Invest in projects']], ser: [['Turnkey', 'We build it all'], ['Brokerage', 'Sell or buy'], ['Management', 'We care for your property']],
-    hablemos: 'Let’s talk', hsub: 'Follow me or send me a message.', volver: 'Home', msg: (x) => `Hi Byron, I want information about ${x}.`, form: { titulo: 'Let’s work together', sub: 'Pick a service and answer two questions.', para: 'What do you need?', elige: 'Choose one', enviar: 'Continue', cerrar: 'Close', noTitulo: 'Not the right time yet', noTexto: 'Come back when your budget and date are set. Meanwhile, follow what I am building.', noBoton: 'Follow me on Instagram' } },
+    tienda: ['My store', 'See all', ['Furniture', 'Clothing', 'New in', 'Store']],
+    form: { titulo: 'Let’s work together', sub: 'Pick a service and answer. If you qualify, we book a video call.', nombre: 'Your name', para: 'What do you need?', elige: 'Choose one', enviar: 'Continue', cerrar: 'Close', saludo: 'Hi Byron, I qualified on your page and want to book a video call.', siTitulo: 'You qualify', siTexto: 'First book your video call, then see the service.', agendar: '1. Book video call', ver: '2. See the service', noTitulo: 'Not the right time yet', noBoton: 'Follow me on Instagram',
+      motivos: { serio: 'We look for serious projects that start within 8 weeks and have 50% of the budget available right now.', tiempo: 'We look for serious projects that start within 8 weeks, with paperwork ready.', corretaje: 'For brokerage we only work with an exclusive agreement, our appraisal, market price, a fee from USD 500 and a 4–5% commission plus VAT.', monto: 'You do not reach the minimum for this service yet. Message me when you do.' } } },
 }
 
-// Filtro por servicio. Cada opción: [español, inglés, califica]. Solo quien califica en cuánto Y cuándo pasa a la landing del servicio.
-const no = false
-const PLAZOS = [['Este mes', 'This month'], ['En 1 a 2 meses', 'In 1 to 2 months'], ['En 3 a 6 meses', 'In 3 to 6 months', no], ['Solo estoy averiguando', 'Just looking', no]]
-const OBRA = [['Menos de 15.000', 'Under 15,000', no], ['15.000 a 50.000', '15,000 to 50,000'], ['50.000 a 150.000', '50,000 to 150,000'], ['Más de 150.000', 'Over 150,000']]
+// Filtro por servicio. Cada opción: [español, inglés, motivo de descarte]. Sin motivo = califica.
+// Motivos: 'serio' (plazo o 50%), 'tiempo', 'monto', 'corretaje'. El texto de cada uno está en T[idioma].form.motivos.
+const PLAZOS = [['En máximo 4 semanas', 'Within 4 weeks'], ['En 5 a 8 semanas', 'In 5 to 8 weeks'], ['En más de 8 semanas', 'In more than 8 weeks', 'serio'], ['Solo estoy averiguando', 'Just looking', 'serio']]
+const siNo = (motivo) => [['Sí', 'Yes'], ['No', 'No', motivo]]
+const OBRA = [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 50.000', '15,000 to 50,000'], ['50.000 a 150.000', '50,000 to 150,000'], ['Más de 150.000', 'Over 150,000']]
+const MITAD = [['¿Tienes el 50 % del presupuesto disponible de inmediato?', 'Do you have 50% of the budget available right now?'], siNo('serio')]
+const conDinero = (cuanto, montos, cuando) => [[cuanto, montos], MITAD, [cuando, PLAZOS]]
 const SERVICIOS = [
   { n: ['Desarrollo inmobiliario desde 0', 'Real estate development from scratch'], url: 'https://www.321archlab.com',
-    cuanto: ['¿Con cuánto cuentas para arrancar? (USD)', 'How much can you start with? (USD)'], montos: OBRA,
-    cuando: ['¿Cuándo quieres arrancar el proyecto?', 'When do you want to start the project?'], plazos: PLAZOS },
+    q: conDinero(['¿Con cuánto cuentas para arrancar? (USD)', 'How much can you start with? (USD)'], OBRA, ['¿Cuándo quieres arrancar el proyecto?', 'When do you want to start?']) },
   { n: ['Aportar mi terreno', 'Contribute my land'], url: `${CRM}/aportantes`,
-    cuanto: ['¿Cuánto vale tu terreno? (USD)', 'What is your land worth? (USD)'],
-    montos: [['Menos de 15.000', 'Under 15,000', no], ['15.000 a 80.000', '15,000 to 80,000'], ['80.000 a 200.000', '80,000 to 200,000'], ['Más de 200.000', 'Over 200,000']],
-    cuando: ['¿Cuándo podrías aportarlo?', 'When could you contribute it?'],
-    plazos: [['Ya, tiene escrituras', 'Now, the title is ready'], ['En 1 a 2 meses', 'In 1 to 2 months'], ['En 3 a 6 meses', 'In 3 to 6 months', no], ['Tiene temas legales pendientes', 'It has pending legal issues', no]] },
+    q: [[['¿Cuánto vale tu terreno? (USD)', 'What is your land worth? (USD)'], [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 80.000', '15,000 to 80,000'], ['80.000 a 200.000', '80,000 to 200,000'], ['Más de 200.000', 'Over 200,000']]],
+      [['¿Cuándo podrías aportarlo?', 'When could you contribute it?'], [['Ya, tiene escrituras', 'Now, the title is ready'], ['En máximo 8 semanas', 'Within 8 weeks'], ['En más de 8 semanas', 'In more than 8 weeks', 'tiempo'], ['Tiene temas legales pendientes', 'It has pending legal issues', 'tiempo']]]] },
   { n: ['Invertir en un proyecto', 'Invest in a project'], url: 'https://www.321archlab.com',
-    cuanto: ['¿Cuánto quieres invertir? (USD)', 'How much do you want to invest? (USD)'],
-    montos: [['Menos de 15.000', 'Under 15,000', no], ['15.000 a 50.000', '15,000 to 50,000'], ['50.000 a 100.000', '50,000 to 100,000'], ['Más de 100.000', 'Over 100,000']],
-    cuando: ['¿Cuándo quieres invertir?', 'When do you want to invest?'], plazos: PLAZOS },
+    q: conDinero(['¿Cuánto quieres invertir? (USD)', 'How much do you want to invest? (USD)'], [['Menos de 15.000', 'Under 15,000', 'monto'], ['15.000 a 50.000', '15,000 to 50,000'], ['50.000 a 100.000', '50,000 to 100,000'], ['Más de 100.000', 'Over 100,000']], ['¿Cuándo quieres invertir?', 'When do you want to invest?']) },
   { n: ['Construcción llave en mano', 'Turnkey construction'], url: 'https://www.321archlab.com',
-    cuanto: ['¿Qué presupuesto tienes para la obra? (USD)', 'What is your construction budget? (USD)'], montos: OBRA,
-    cuando: ['¿Cuándo quieres iniciar la obra?', 'When do you want to break ground?'], plazos: PLAZOS },
+    q: conDinero(['¿Qué presupuesto tienes para la obra? (USD)', 'What is your construction budget? (USD)'], OBRA, ['¿Cuándo quieres iniciar la obra?', 'When do you want to break ground?']) },
   { n: ['Sistema IA para mi empresa', 'AI system for my company'], url: `${CRM}/sistema`,
-    cuanto: ['¿Cuánto puedes invertir en el sistema? (USD)', 'How much can you invest in the system? (USD)'],
-    montos: [['Menos de 1.000', 'Under 1,000', no], ['1.000 a 3.000', '1,000 to 3,000'], ['3.000 a 10.000', '3,000 to 10,000'], ['Más de 10.000', 'Over 10,000']],
-    cuando: ['¿Cuándo quieres implementarlo?', 'When do you want to deploy it?'], plazos: PLAZOS },
+    q: conDinero(['¿Cuánto puedes invertir en el sistema? (USD)', 'How much can you invest in the system? (USD)'], [['Menos de 1.000', 'Under 1,000', 'monto'], ['1.000 a 3.000', '1,000 to 3,000'], ['3.000 a 10.000', '3,000 to 10,000'], ['Más de 10.000', 'Over 10,000']], ['¿Cuándo quieres implementarlo?', 'When do you want to deploy it?']) },
+  { n: ['Corretaje (vender mi propiedad)', 'Brokerage (sell my property)'], url: 'https://www.321archlab.com',
+    q: [[['¿Nos das la exclusiva? (obligatorio)', 'Will you sign an exclusive agreement? (required)'], siNo('corretaje')],
+      [['¿Aceptas nuestro avalúo? (obligatorio)', 'Do you accept our appraisal? (required)'], siNo('corretaje')],
+      [['¿Aceptas publicar al precio de mercado, no al precio que tú quieras?', 'Do you accept listing at market price, not your own price?'], siNo('corretaje')],
+      [['¿Aceptas el costo obligatorio desde USD 500?', 'Do you accept the required fee from USD 500?'], siNo('corretaje')],
+      [['¿Aceptas la comisión del 4 al 5 % más IVA?', 'Do you accept a 4–5% commission plus VAT?'], siNo('corretaje')],
+      [['¿Cuándo quieres ponerla en venta?', 'When do you want to list it?'], PLAZOS]] },
 ]
 
 function formulario(t, en) {
   const f = t.form, k = en ? 1 : 0
-  const sel = (n, label, ops) => `<label>${label}<select name="${n}" required><option value="" disabled selected>${f.elige}</option>${ops.map(([es, e, ok]) => `<option${ok === false ? ' data-no' : ''}>${en ? e : es}</option>`).join('')}</select></label>`
-  return `<dialog id="filtro" aria-label="${f.titulo}">
+  const sel = (n, [label, ops]) => `<label>${label[k]}<select name="${n}" required><option value="" disabled selected>${f.elige}</option>${ops.map(([es, e, m]) => `<option${m ? ` data-no="${m}"` : ''}>${en ? e : es}</option>`).join('')}</select></label>`
+  return `<dialog id="filtro" aria-label="${f.titulo}" data-saludo="${f.saludo}">
   <button type="button" class="cerrar" aria-label="${f.cerrar}">×</button>
   <form>
     <h2>${f.titulo}</h2><p>${f.sub}</p>
+    <label>${f.nombre}<input name="nombre" required autocomplete="name"></label>
     <label>${f.para}<select name="servicio" required><option value="" disabled selected>${f.elige}</option>${SERVICIOS.map((x, i) => `<option value="${i}">${x.n[k]}</option>`).join('')}</select></label>
-    ${SERVICIOS.map((x, i) => `<fieldset data-s="${i}" data-url="${x.url}" hidden disabled>${sel('cuanto', x.cuanto[k], x.montos)}${sel('cuando', x.cuando[k], x.plazos)}</fieldset>`).join('\n    ')}
+    ${SERVICIOS.map((x, i) => `<fieldset data-s="${i}" data-url="${x.url}" hidden disabled>${x.q.map((q, n) => sel(`p${n}`, q)).join('')}</fieldset>`).join('\n    ')}
     <button type="submit" class="boton naranja"><span>${f.enviar}</span>${I.ArrowRight}</button>
   </form>
-  <div class="no" hidden><h2>${f.noTitulo}</h2><p>${f.noTexto}</p>${a(REDES[0][1], 'boton naranja', `<span>${f.noBoton}</span>${I.ArrowRight}`)}</div>
+  <div class="si" hidden><h2>${f.siTitulo}</h2><p>${f.siTexto}</p>
+    <a class="boton naranja agendar" target="_blank" rel="noopener"><span>${f.agendar}</span>${I.CalendarCheck}</a>
+    <a class="boton vidrio landing" aria-disabled="true"><span>${f.ver}</span>${I.ArrowRight}</a></div>
+  <div class="no" hidden><h2>${f.noTitulo}</h2>${Object.entries(f.motivos).map(([m, x]) => `<p data-m="${m}" hidden>${x}</p>`).join('')}${a(REDES[0][1], 'boton naranja', `<span>${f.noBoton}</span>${I.ArrowRight}`)}</div>
 </dialog>`
 }
 
@@ -84,7 +100,11 @@ function pagina(idioma) {
   const t = T[idioma], ruta = idioma === 'es' ? '/' : '/en/'
   const historia = `${CRM}/byroncujano${idioma === 'en' ? '?lang=en' : ''}`
   const cabeza = (der) => `<header>${marca}${der}</header>`
-  const fotos = [['retrato-silla', '50% 20%'], ['taller-pizarra', '50% 25%'], ['speaker-escenario', '50% 20%'], ['obra-losa-terminada', '50% 40%']]
+  // Los cuatro cuadros 1:1: los primeros productos con foto; los huecos muestran la categoría.
+  const cuadros = [['Sofa', '?c=Muebles'], ['Shirt', '?c=Ropa'], ['Sparkles', ''], ['ShoppingCart', '']].map(([icono, q], i) => {
+    const p = TIENDA.productos.filter((x) => x.foto)[i]
+    return p ? a('/tienda/', 'cuadro', `<img src="${p.foto}" alt="${p.nombre}"><b>${p.nombre}</b>`) : a(`/tienda/${q}`, 'cuadro vidrio', `${I[icono]}<b>${t.tienda[2][i]}</b>`)
+  }).join('')
 
   const p1 = `${cabeza(a(t.otro[0], 'redondo vidrio', t.otro[1]))}
   <div class="heroe">
@@ -116,7 +136,7 @@ function pagina(idioma) {
     <span class="play">${I.GraduationCap}</span>
   </div>
   <div class="news vidrio"><span class="ico">${I.Sparkles}</span><span class="tx"><b>${t.m[0]}</b><small>${t.m[1]}</small></span><button type="button" class="sub" data-filtro>${t.m[2]}${I.ArrowRight}</button></div>
-  ${a(historia, 'fotos', fotos.map(([f, pos]) => `<img src="/img/${f}.webp" alt="" style="object-position:${pos}">`).join(''), ` aria-label="${t.fotos}"`)}
+  <section class="tienda"><h2>${t.tienda[0]}${a('/tienda/', '', `${t.tienda[1]}${I.ArrowRight}`)}</h2><div class="cuadros">${cuadros}</div></section>
   <nav class="redes vidrio">${REDES.map(([i, u, n]) => a(u, '', I[i], ` aria-label="${n}"`)).join('')}<hr>${a('https://www.instagram.com/tresdosuno.inmo/', '', I.Building2, ' aria-label="Instagram @tresdosuno.inmo"')}</nav>`
 
   return `<!DOCTYPE html>
