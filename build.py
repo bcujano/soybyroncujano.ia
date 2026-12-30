@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera index.html (español) y en/index.html (inglés). Edita los textos aquí y corre: python3 build.py"""
+"""Genera la página «Mi historia»: byron/index.html (español) y byron/en/index.html (inglés). Edita los textos aquí y corre: python3 build.py"""
 from pathlib import Path
 from urllib.parse import quote
 
@@ -9,7 +9,7 @@ INSTAGRAM = "https://www.instagram.com/soybyroncujano"
 LINKEDIN = "https://www.linkedin.com/in/byroncujano"
 
 ES = dict(
-    lang="es", url="/", other="/en/", other_label="EN",
+    lang="es", url="/byron/", other="/byron/en/", other_label="EN",
     title="Byron Cujano · Empresario inmobiliario con IA propia",
     desc="Empresario inmobiliario en Quito. Creé mi propio sistema de inteligencia artificial y enseño a hacerlo.",
     nav=["Trayectoria", "Qué hago", "Contacto"],
@@ -35,7 +35,7 @@ ES = dict(
 )
 
 EN = dict(
-    lang="en", url="/en/", other="/", other_label="ES",
+    lang="en", url="/byron/en/", other="/byron/", other_label="ES",
     title="Byron Cujano · Real estate entrepreneur with his own AI",
     desc="Real estate entrepreneur in Quito. I built my own artificial intelligence system and I teach how to build it.",
     nav=["Background", "What I do", "Contact"],
@@ -65,10 +65,14 @@ def wa(msg):
     return f"https://wa.me/{WHATSAPP}?text={quote(msg)}"
 
 
+def ancla(img):
+    return ' id="sistema"' if img == "reunion-cliente" else ""
+
+
 def render(t):
     creds = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in t["creds"])
     cards = "".join(
-        f'<article><img src="/img/{img}.webp" alt="" loading="lazy"><div><h3>{h}</h3><p>{p}</p>'
+        f'<article{ancla(img)}><img src="/img/{img}.webp" alt="" loading="lazy"><div><h3>{h}</h3><p>{p}</p>'
         f'<a class="link" href="{wa(m)}" target="_blank" rel="noopener">{b} →</a></div></article>'
         for img, h, p, b, m in t["cards"])
     shots = "".join(
@@ -83,8 +87,8 @@ def render(t):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="canonical" href="{SITE}{t['url']}">
-<link rel="alternate" hreflang="es" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="es" href="{SITE}/byron/">
+<link rel="alternate" hreflang="en" href="{SITE}/byron/en/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
@@ -95,7 +99,7 @@ def render(t):
 </head>
 <body>
 <header>
-<a class="brand" href="{t['url']}">Byron Cujano</a>
+<a class="brand" href="{'/en/' if t['lang'] == 'en' else '/'}">Byron Cujano</a>
 <nav><a href="#about">{t['nav'][0]}</a><a href="#do">{t['nav'][1]}</a><a href="#contact">{t['nav'][2]}</a><a class="lang" href="{t['other']}">{t['other_label']}</a></nav>
 </header>
 <main>
@@ -119,6 +123,7 @@ def render(t):
 
 
 root = Path(__file__).parent / "public"
-(root / "index.html").write_text(render(ES), encoding="utf-8")
-(root / "en").mkdir(exist_ok=True)
-(root / "en" / "index.html").write_text(render(EN), encoding="utf-8")
+(root / "byron").mkdir(exist_ok=True)
+(root / "byron" / "index.html").write_text(render(ES), encoding="utf-8")
+(root / "byron" / "en").mkdir(exist_ok=True)
+(root / "byron" / "en" / "index.html").write_text(render(EN), encoding="utf-8")

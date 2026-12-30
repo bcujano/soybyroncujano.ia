@@ -1,7 +1,10 @@
 # byroncujano.company
 
-Página personal de Byron Cujano (español e inglés). Estática, sin base de datos ni dependencias.
+Marca personal de Byron Cujano. Sitio estático, propio, sin base de datos ni CRM. Vercel publica `public/`.
 
-- Textos, WhatsApp y redes: `build.py`. Tras editar: `python3 build.py`.
-- Estilos: `public/estilos.css`. Fotos: `public/img/`.
-- Vercel publica la carpeta `public/` (ver `vercel.json`).
+| Ruta | Qué es | Dónde se edita |
+|---|---|---|
+| `/`, `/en/` | Link tree | `tools/src/lineas.ts` (textos y enlaces), `tools/src/Hub.tsx` (diseño) |
+| `/byron/`, `/byron/en/` | Mi historia | `build.py`, `public/estilos.css` |
+
+Para regenerar: `cd tools && npm install && npm run build`.
