@@ -8,7 +8,7 @@ try { carro = JSON.parse(localStorage.getItem('carro')) || {} } catch { /* sin a
 const elegidos = () => datos.productos.filter((p) => carro[p.id]).map((p) => ({ ...p, q: carro[p.id] }))
 const total = () => elegidos().reduce((t, p) => t + p.precio * p.q, 0)
 const nodo = (tag, props = {}, ...hijos) => { const n = Object.assign(document.createElement(tag), props); n.append(...hijos); return n }
-const poner = (id, q) => { if (q > 0) carro[id] = Math.min(q, 20); else delete carro[id]; try { localStorage.setItem('carro', JSON.stringify(carro)) } catch { /* igual funciona */ } pintar() }
+const poner = (id, q) => { if (q > (carro[id] || 0)) window.medir?.('agregar_al_carrito', { producto: id }); if (q > 0) carro[id] = Math.min(q, 20); else delete carro[id]; try { localStorage.setItem('carro', JSON.stringify(carro)) } catch { /* igual funciona */ } pintar() }
 
 function pintar() {
   $('#categorias').replaceChildren(...['', ...datos.categorias].map((c) => {
@@ -45,6 +45,7 @@ $('.cerrar').onclick = () => $('#carrito').close()
 $('#datos').onsubmit = async (e) => {
   e.preventDefault()
   const metodo = e.submitter.value
+  window.medir?.('pagar', { metodo })
   if (metodo === 'whatsapp') { location.href = WA(pedido('Hola Byron, quiero hacer este pedido:')); return }
   if (metodo === 'transferencia') {
     const ref = `TB-${Date.now().toString(36).slice(-6).toUpperCase()}`

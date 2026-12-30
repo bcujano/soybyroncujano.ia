@@ -136,7 +136,7 @@ function pagina(idioma) {
     <span class="play">${I.GraduationCap}</span>
   </div>
   <div class="news vidrio"><span class="ico">${I.Sparkles}</span><span class="tx"><b>${t.m[0]}</b><small>${t.m[1]}</small></span><button type="button" class="sub" data-filtro>${t.m[2]}${I.ArrowRight}</button></div>
-  <section class="tienda"><h2>${t.tienda[0]}${a('/tienda/', '', `${t.tienda[1]}${I.ArrowRight}`)}</h2><div class="cuadros">${cuadros}</div></section>
+  <section class="tienda"><h2>${t.tienda[0]}${a('/tienda/', '', `${t.tienda[1]}${I.ArrowRight}`)}</h2><div class="cuadros">${cuadros}</div><p class="legal">${a('/privacidad/', '', idioma === 'es' ? 'Privacidad' : 'Privacy (in Spanish)')}</p></section>
   <nav class="redes vidrio">${REDES.map(([i, u, n]) => a(u, '', I[i], ` aria-label="${n}"`)).join('')}<hr>${a('https://www.instagram.com/tresdosuno.inmo/', '', I.Building2, ' aria-label="Instagram @tresdosuno.inmo"')}</nav>`
 
   return `<!DOCTYPE html>
@@ -162,6 +162,7 @@ function pagina(idioma) {
 <div class="fondo" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
 <main><div class="lienzo">${p1}</div></main>
 ${formulario(t, idioma === 'en')}
+<script src="/medir.js"></script>
 <script src="/hub.js"></script>
 </body>
 </html>

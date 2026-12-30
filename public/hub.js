@@ -6,7 +6,7 @@ const elegir = () => grupos.forEach((g) => { const on = g.dataset.s === form.ele
 form.elements.servicio.addEventListener('change', elegir)
 document.querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
   form.hidden = false; si.hidden = true; no.hidden = true
-  landing.setAttribute('aria-disabled', 'true'); landing.removeAttribute('href'); elegir(); d.showModal()
+  landing.setAttribute('aria-disabled', 'true'); landing.removeAttribute('href'); elegir(); d.showModal(); window.medir?.('filtro_abierto')
 }))
 d.querySelector('.cerrar').addEventListener('click', () => d.close())
 d.addEventListener('click', (e) => { if (e.target === d) d.close() })
@@ -17,6 +17,8 @@ form.addEventListener('submit', (e) => {
   const preguntas = [...g.querySelectorAll('select')]
   const motivos = preguntas.map((s) => s.selectedOptions[0].dataset.no).filter(Boolean)
   form.hidden = true
+  const servicio = form.elements.servicio.selectedOptions[0].text
+  window.medir?.('filtro_resultado', { servicio, resultado: motivos.length ? motivos.join(',') : 'califica' })
   if (motivos.length) {
     const m = ['serio', 'corretaje', 'tiempo', 'monto'].find((x) => motivos.includes(x))
     no.querySelectorAll('[data-m]').forEach((p) => { p.hidden = p.dataset.m !== m })

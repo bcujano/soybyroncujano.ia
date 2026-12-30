@@ -1,2 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://byroncujano.company/</loc></url><url><loc>https://byroncujano.company/en/</loc></url><url><loc>https://byroncujano.company/byron/</loc></url><url><loc>https://byroncujano.company/byron/en/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://byroncujano.company/</loc></url><url><loc>https://byroncujano.company/en/</loc></url><url><loc>https://byroncujano.company/byron/</loc></url><url><loc>https://byroncujano.company/byron/en/</loc></url>  <url><loc>https://byroncujano.company/tienda/</loc></url>
+  <url><loc>https://byroncujano.company/privacidad/</loc></url>
+</urlset>

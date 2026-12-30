@@ -95,6 +95,8 @@ a:active,button:active{transform:scale(.97)}
 .cuadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cuadro:has(img) b{position:absolute;left:0;right:0;bottom:0;padding:1.6em .8em .6em;background:linear-gradient(transparent,rgba(8,9,15,.85))}
 
+.legal{text-align:center;font-size:calc(10 * var(--u));color:var(--gris);margin-top:calc(14 * var(--u))}
+
 /* formulario filtro */
 #filtro{margin:auto;width:min(92vw,400px);max-height:92svh;overflow:auto;padding:26px 22px 22px;border-radius:28px;border:1px solid rgba(255,255,255,.22);color:var(--tinta);background:linear-gradient(150deg,rgba(40,52,120,.82),rgba(12,14,28,.88));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 30px 70px rgba(0,0,0,.55)}
 #filtro::backdrop{background:rgba(4,5,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -131,7 +133,7 @@ a:active,button:active{transform:scale(.97)}
   .lema{font-size:calc(11 * var(--u));margin-top:calc(16 * var(--u))}
   .botones{margin-top:calc(26 * var(--u))}
   .bento,.oscura,.news,.tienda{grid-column:3;position:relative;z-index:2}
-  .tienda{margin-top:calc(9 * var(--u))}.tienda h2{display:none}.cuadros{grid-template-columns:repeat(4,1fr);gap:calc(8 * var(--u))}.cuadro{font-size:calc(9 * var(--u));gap:calc(4 * var(--u));border-radius:calc(13 * var(--u))}
+  .tienda{margin-top:calc(9 * var(--u))}.tienda h2{display:none}.legal{text-align:right;margin-top:calc(8 * var(--u))}.cuadros{grid-template-columns:repeat(4,1fr);gap:calc(8 * var(--u))}.cuadro{font-size:calc(9 * var(--u));gap:calc(4 * var(--u));border-radius:calc(13 * var(--u))}
   .lista{gap:calc(7 * var(--u))}
   .bento{grid-row:3;height:calc(210 * var(--u))}.oscura{grid-row:4;height:calc(70 * var(--u))}.news{grid-row:5;height:calc(60 * var(--u))}.tienda{grid-row:6}
   /* la barra de redes ocupa todo el alto del bloque de tarjetas */
