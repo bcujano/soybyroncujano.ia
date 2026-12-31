@@ -145,6 +145,7 @@ function pagina(idioma) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090f">
+<meta name="google-site-verification" content="KYsK0Q17m4CzGy5sDNNaDGvKNH6ZG-vcgqJyQpNnjuE" />
 <title>${t.titulo}</title>
 <meta name="description" content="${t.desc}">
 <link rel="canonical" href="${SITIO}${ruta}">
